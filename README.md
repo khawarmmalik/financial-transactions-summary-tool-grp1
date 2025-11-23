@@ -1,117 +1,48 @@
-# financial-transactions-summary-tool-grp1
-This tool will process financial dataset to produce simple and meaningful summaries and/or insights.
+# Financial Transactions Summary Tool – Group 1
 
-## Team Liftoff Summary
-With a Team Liftoff Meeting that emphasized alignment, cooperation, and mission clarity, our team formally began the project. To make sure that everyone knew their roles and how their contributions would fit into the broader solution, we started by going over the project scope and individual user stories. We jointly developed a Team Charter to direct our work with a common dedication to timely and high-quality delivery. Highlights of the Team Charter:
+This repository contains our group project for "Assignment 2: Financial Transactions Summary Tool" in the Agile Software Development course.
 
-# Mission
-Build a modular, reusable Python tool that summarizes financial transactions and supports future visualization or dashboard integration.
-Vision
-Deliver a clean, collaborative codebase that reflects Agile values—transparency, adaptability, and shared ownership.
+The goal of this project is to build a modular, reusable Python tool that processes a financial transactions dataset and produces simple, meaningful summaries that could later be used in dashboards or other analytics tools.
 
-# Success Priorities
-•	Functional Python code that reads, cleans, and summarizes the dataset.
-•	Clear modular functions with docstrings and testable outputs.
-•	Active collaboration using GitHub (commits, issues, pull requests) and Taiga (user stories, tasks).
-•	Completion of sprint goals within one week.
+## Sprint Goal
 
-# Working Agreements
-•	Code runs without errors and passes basic tests.
-•	Functions are documented and reusable.
-•	Dataset is processed and summarized meaningfully.
-•	GitHub repo includes README, code, and final report.
-•	Taiga board reflects completed user stories and tasks.
+In one sprint, deliver a working Python tool that:
+- Reads the instructor-provided financial transactions CSV file,
+- Cleans and standardizes the data (dates, amounts, transaction types, descriptions)
+- Produces monthly and customer-level summaries for credit, debit, and transfer transactions
+- Generates simple visualizations that stakeholders can easily understand,
+- Is developed collaboratively using Agile practices (user stories, branches, PRs, reviews).
 
-# Definition of Done
-•	Code runs without errors and passes basic tests.
-•	Functions are documented and reusable.
-•	Dataset is processed and summarized meaningfully.
-•	GitHub repo includes README, code, and final report.
-•	Taiga board reflects completed user stories and tasks.
+## Features
 
-This liftoff session helped us build trust, clarify expectations, and establish a strong foundation for a productive sprint. With clear roles and shared goals, we are confident in our ability to deliver a high-quality project.
+- Data loading
+  - "load_transactions(file_path)" loads the raw CSV file and prints basic metadata.
 
-# Sprint Planning
+- Data cleaning
+  - "clean_transactions(df)" standardizes column names, converts data types, removes duplicates, and prepares the dataset for analysis.
 
-# Sprint Goal
-    Design and implement a modular Python tool that reads, cleans, and summarizes financial transaction data to produce actionable insights, while demonstrating Agile collaboration and traceability.
+- Monthly summaries
+  - "summarize_monthly(df)" creates a table of total credit, debit, and transfer amounts per month ('year_month').
+  - "plot_monthly_summary(monthly_df)" visualizes monthly trends using three subplots (credit, debit, transfer).
 
-==============================================
+- Customer-level summaries
+  - "summarize_by_customer(df)" aggregates total credit, debit, and transfer per 'customer_id'.
+  - "plot_top5_customer_subplots(customer_summary_df)" shows the Top 5 customers by debit, credit, and transfer in three horizontal bar charts.
 
-Story #1: As a developer, I want to load and inspect the dataset so that I can understand its structure and quality.
+All core logic is implemented as reusable functions so that the outputs can be integrated later into dashboards.
 
-Acceptance Criteria: 
-•	Dataset loads without error. 
-•	Basic summary stats printed (row count, column types, nulls). 
-•	Sample rows displayed.
 
-Story Points: 2
+## Repository Structure
 
-Assigned To: Sarmila Mahatara
-
-Priority: High
-
-======
-
-Story #2: As a user, I want to clean the dataset so that summaries are accurate and consistent.
-
-Acceptance Criteria: 
-•	Missing values handled. 
-•	Miss Dates parsed correctly.
-•	Amounts converted to numeric. 
-•	Sample rows displayed.
-•	Types standardized
-
-Story Points: 3
-
-Assigned To: Namarshi Palit
-
-Priority: High
-
-======
-
-Story #3: As a financial manager, I want monthly income vs expense summaries so that I can see trends over time.
-
-Acceptance Criteria: 
-•	The system must group all transactions by year and month.
-•	Each month must show totals for credit, debit, and transfer.
-•	Missing transaction types in a month must appear as 0.
-•	Monthly totals must correctly calculate credit, debit and transfer.
-•	Output must contain columns: year_month, credit, debit, and transfer.
-
-Story Points: 6
-
-Assigned To: Khawar Malik
-
-Priority: High
-
-======
-
-Story #4: As a financial manager, I want a summary of total credits, debits, and transfers per customer so that I can understand each customer’s activity.
-
-Acceptance Criteria: 
-•	Each customer must show totals for credit, debit, and transfer.
-
-Story Points: 5
-
-Assigned To: Gustavo Noleto
-
-Priority: Medium
-
-======
-
-Story #5: As a developer, I want to document all functions so that others can reuse them easily.
-
-Acceptance Criteria: 
-•	Each function has a docstring. 
-•	README updated with usage examples.
-•	Code is modular and readable.
-
-Story Points: 2
-
-Assigned To: Namarshi Palit
-
-Priority: Medium
-
-==============================================
-
+FINANCIAL-TRANSACTIONS-SUMMARY-TOOL-GRP1/
+├── data/
+│   └── financial_transactions.csv      # Instructor dataset (not tracked in git)
+├── docs/
+│   ├── Assignment 2 - grp_1.docx
+│   └── Assignment 2 Financial Transactions Summary Tool.pdf
+├── src/
+│   ├── __init__.py
+│   └── summary_tool.ipynb              # Main notebook with functions + main() pipeline
+├── .gitignore
+├── README.md
+└── requirements.txt
