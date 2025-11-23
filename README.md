@@ -34,17 +34,17 @@ All core logic is implemented as reusable functions so that the outputs can be i
 
 ## Repository Structure
 
-FINANCIAL-TRANSACTIONS-SUMMARY-TOOL-GRP1/
-├── data/
-│   └── financial_transactions.csv      # Instructor dataset (not tracked in git)
-├── docs/
-│   ├── Assignment 2 - grp_1.docx
-│   └── Assignment 2 Financial Transactions Summary Tool.pdf
-├── src/
-│   ├── __init__.py
-│   └── summary_tool.ipynb              # Main notebook with functions + main() pipeline
-├── .gitignore
-├── README.md
-└── requirements.txt
+-FINANCIAL-TRANSACTIONS-SUMMARY-TOOL-GRP1/
+-├── data/
+-│   └── financial_transactions.csv      # Instructor dataset (not tracked in git)
+-├── docs/
+-│   ├── Assignment 2 - grp_1.docx
+-│   └── Assignment 2 Financial Transactions Summary Tool.pdf
+-├── src/
+-│   ├── __init__.py
+-│   └── summary_tool.ipynb              # Main notebook with functions + main() pipeline
+-├── .gitignore
+-├── README.md
+-└── requirements.txt
 
 ###  ----------------------------- End of File ----------------------------- ###
